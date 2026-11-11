@@ -5,9 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Что это
 
 RestTimer — персональное watchOS-приложение (таймер отдыха между подходами в зале).
-Watch-only, SwiftUI, два таргета: `RestTimer` (апп) и `RestTimerComplication`
-(WidgetKit-компликация). Ставится на личные часы через Xcode с бесплатным Apple ID —
-никакого App Store. Функциональность и шаги установки — в README.md, план развития
+Watch-only, SwiftUI: `RestTimer` (апп), `RestTimerComplication` (WidgetKit)
+и `RestTimerStore` (штатный служебный iOS-контейнер для App Store). Готовится к публичному бесплатному выпуску RU/EN в App Store;
+подпись — платная команда Apple Developer. Процедура выпуска и статус —
+в `docs/release.md`. Функциональность и шаги установки — в README.md, план развития
 со статусами — в plan.md; оба держим актуальными при изменениях поведения.
 
 ## Команды
@@ -25,10 +26,10 @@ xcodebuild -project RestTimer.xcodeproj -scheme RestTimer \
 
 # Прогон в симуляторе (UDID смотреть в `xcrun simctl list devices available`)
 xcrun simctl boot <udid> && xcrun simctl install <udid> build/Build/Products/Debug-watchsimulator/RestTimer.app
-xcrun simctl launch <udid> ru.artfaal.RestTimer
+xcrun simctl launch <udid> ru.artfaal.RestTimer.watchkitapp
 xcrun simctl io <udid> screenshot shot.png   # верификация экранов — скриншотами
 
-# Сборка на реальные часы (подпись Personal Team, часы должны быть разблокированы)
+# Сборка на реальные часы (выбранная команда, часы должны быть разблокированы)
 xcodebuild -project RestTimer.xcodeproj -scheme RestTimer \
   -destination 'platform=watchOS,name=Apple Watch — Max' \
   -allowProvisioningUpdates build
@@ -40,13 +41,12 @@ xcodebuild -project RestTimer.xcodeproj -scheme RestTimer \
 ## Грабли окружения
 
 - **Бесплатный Apple ID**: подпись живёт 7 дней (еженедельный ⌘R с кабелем);
-  bundle ID глобально уникальны на всю Apple — `ru.artfaal.RestTimer.Complication`
-  оказался занят, поэтому виджет называется `ru.artfaal.RestTimer.LaunchWidget`.
+  это ограничение относится к Personal Team. Текущая платная подпись и Bundle ID —
+  в `project.pbxproj`; процедура публикации — `docs/release.md`.
 - **Shared-схема RestTimer** намеренно с выключенным дебаггером
   (`selectedDebuggerIdentifier = ""`): Run ставит и запускает без «Attaching to…».
   Не «чинить».
-- **project.pbxproj написан руками** (objectVersion 77, PBXFileSystemSynchronized
-  RootGroup): новые файлы в папках подхватываются без правки проекта. Файлы в
+- **project.pbxproj написан руками** (PBXFileSystemSynchronizedRootGroup): новые файлы в папках подхватываются без правки проекта. Файлы в
   pbxproj не перечислять.
 
 ## Архитектура — что нужно понять до правок
@@ -100,5 +100,5 @@ xcodebuild -project RestTimer.xcodeproj -scheme RestTimer \
   накопление поворота. Крутить «шагами» (1 щелчок = 1 шаг), не секундами.
 - Колесо на отдыхе: мёртвая зона ~1.5 щелчка + превью дельты + применение через
   0.8 сек — числа подобраны пользователем на железе, без запроса не менять.
-- UI-строки на русском; фаза кодируется цветом всего экрана (работа —
+- UI-строки локализованы в `en.lproj` и `ru.lproj`; фаза кодируется цветом всего экрана (работа —
   зелёный, отдых — оранжевый).

@@ -41,9 +41,9 @@ struct SessionView: View {
                         showExitDialog = true
                     }
             )
-            .confirmationDialog("Закончить упражнение?", isPresented: $showExitDialog) {
-                Button("Закончить", role: .destructive) { endSession() }
-                Button("Продолжить", role: .cancel) {}
+            .confirmationDialog("Finish exercise?", isPresented: $showExitDialog) {
+                Button("Finish", role: .destructive) { endSession() }
+                Button("Continue", role: .cancel) {}
             }
     }
 
@@ -95,7 +95,7 @@ private struct WorkingView: View {
                     .frame(width: Theme.workRingSide, height: Theme.workRingSide)
                 }
                 VStack(spacing: 2) {
-                    Text("ПОДХОД")
+                    Text("SET")
                         .font(.system(size: 10, weight: .heavy, design: .rounded))
                         .tracking(2.0)
                         .foregroundStyle(.white.opacity(0.4))
@@ -114,7 +114,7 @@ private struct WorkingView: View {
                 if !dimmed {
                     VStack {
                         Spacer()
-                        Text("двойной тап — готово")
+                        Text("double tap to finish")
                             .font(.system(size: 10, weight: .heavy, design: .rounded))
                             .foregroundStyle(.white.opacity(0.42))
                             .padding(.bottom, 10)
@@ -185,7 +185,7 @@ private struct RestingView: View {
                 }
                 VStack(spacing: 2) {
                     if !dimmed {
-                        Text("ОТДЫХ")
+                        Text("REST")
                             .font(.system(size: 10, weight: .heavy, design: .rounded))
                             .tracking(2.2)
                             .foregroundStyle(Theme.rest)
@@ -208,14 +208,14 @@ private struct RestingView: View {
                         Text("\(model.currentSet)")
                         Image(systemName: "arrow.right")
                             .font(.system(size: 10, weight: .bold))
-                        Text("\(model.currentSet + 1) из \(model.totalSets)")
+                        Text("\(model.currentSet + 1) of \(model.totalSets)")
                             .foregroundStyle(dimmed ? .white.opacity(0.7) : Theme.rest)
                     }
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(.white.opacity(0.65))
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Подход \(model.currentSet) завершён. Далее подход \(model.currentSet + 1) из \(model.totalSets)")
+                    .accessibilityLabel("Set \(model.currentSet) complete. Next: set \(model.currentSet + 1) of \(model.totalSets).")
                     .offset(y: 52)
 
                     if pendingSteps != 0 {
@@ -334,17 +334,9 @@ private struct FinishedView: View {
     }
 
     private var setsLabel: String {
-        let mod10 = totalSets % 10
-        let mod100 = totalSets % 100
-        let word: String
-        if mod10 == 1 && mod100 != 11 {
-            word = "подход"
-        } else if (2...4).contains(mod10) && !(12...14).contains(mod100) {
-            word = "подхода"
-        } else {
-            word = "подходов"
-        }
-        return "\(totalSets) \(word)"
+        String.localizedStringWithFormat(
+            NSLocalizedString("completed_sets", comment: "Number of completed sets"), totalSets
+        )
     }
 }
 

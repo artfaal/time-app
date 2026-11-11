@@ -28,15 +28,15 @@ final class NotificationManager {
 
         schedule(
             id: "rest-warning",
-            title: "10 секунд",
-            body: "Готовься к подходу",
+            title: NSLocalizedString("10 seconds", comment: "Rest notification"),
+            body: NSLocalizedString("Get ready for your next set", comment: "Rest notification"),
             fireIn: untilEnd - 10
         )
         for (index, offset) in [0.0, 2.5, 5.0].enumerated() {
             schedule(
                 id: "rest-end-\(index + 1)",
-                title: "Отдых закончен",
-                body: "Погнали 💪",
+                title: NSLocalizedString("Rest complete", comment: "Rest notification"),
+                body: NSLocalizedString("Let’s go 💪", comment: "Rest notification"),
                 fireIn: untilEnd + offset
             )
         }

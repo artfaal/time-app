@@ -12,6 +12,7 @@ struct SetupView: View {
     @State private var setsValue = 4.0
     @State private var restSteps = 8.0
     @State private var notificationsDenied = false
+    @State private var showPrivacy = false
     @FocusState private var focusedField: Field?
 
     private enum Field: Hashable {
@@ -26,7 +27,7 @@ struct SetupView: View {
             // тап переносит фокус. Кнопок −/+ нет — только колесо
             HStack(spacing: 12) {
                 dial(
-                    title: "ПОДХОДЫ",
+                    title: "SETS",
                     display: "\(totalSets)",
                     fontSize: 32,
                     field: .sets,
@@ -34,7 +35,7 @@ struct SetupView: View {
                     range: 1...10
                 )
                 dial(
-                    title: "ОТДЫХ",
+                    title: "REST",
                     display: Self.timeString(restSeconds),
                     fontSize: 25,
                     field: .rest,
@@ -47,7 +48,7 @@ struct SetupView: View {
                 WKInterfaceDevice.current().play(.click)
                 onStart(totalSets, TimeInterval(restSeconds))
             } label: {
-                Text("СТАРТ")
+                Text("START")
                     .font(.system(size: 16, weight: .black, design: .rounded))
                     .tracking(0.6)
                     .foregroundStyle(.black)
@@ -57,7 +58,7 @@ struct SetupView: View {
             .buttonStyle(.plain)
 
             if notificationsDenied {
-                Text("Уведомления запрещены — при опущенной руке вибрации не будет. Включи их для Rest в настройках часов.")
+                Text("Notifications are off. Enable them for RestTimer in Watch settings to receive alerts when your wrist is down.")
                     .font(.system(size: 10, design: .rounded))
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
@@ -70,6 +71,23 @@ struct SetupView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.bgSetup)
         .ignoresSafeArea()
+        .overlay(alignment: .topLeading) {
+            Button {
+                showPrivacy = true
+            } label: {
+                Image(systemName: "info.circle")
+                    .font(.system(size: 17))
+                    .foregroundStyle(.white.opacity(0.7))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("About and privacy")
+            .offset(y: -49)
+        }
+        .sheet(isPresented: $showPrivacy) {
+            PrivacyView()
+        }
         .onAppear {
             setsValue = Double(totalSets)
             restSteps = Double(restSeconds / 15)
@@ -91,7 +109,7 @@ struct SetupView: View {
     // тап по циферблату переносит фокус. Один щелчок колеса = один шаг
     @ViewBuilder
     private func dial(
-        title: String,
+        title: LocalizedStringKey,
         display: String,
         fontSize: CGFloat,
         field: Field,

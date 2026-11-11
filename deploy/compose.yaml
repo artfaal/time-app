@@ -1,0 +1,29 @@
+services:
+  web:
+    image: nginx:stable-alpine
+    container_name: resttimer-web
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./config:/etc/nginx/conf.d:ro
+    networks:
+      - caddy
+    labels:
+      caddy: resttimer.artfaal.ru
+      caddy.reverse_proxy: "{{upstreams 80}}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+
+networks:
+  caddy:
+    external: true

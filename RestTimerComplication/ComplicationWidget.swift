@@ -32,8 +32,8 @@ struct LaunchComplication: Widget {
         StaticConfiguration(kind: "LaunchComplication", provider: LaunchProvider()) { _ in
             LaunchComplicationView()
         }
-        .configurationDisplayName("Rest Timer")
-        .description("Запуск таймера отдыха")
+        .configurationDisplayName("RestTimer")
+        .description("Open your rest timer")
         .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryInline])
     }
 }
@@ -50,7 +50,7 @@ struct LaunchComplicationView: View {
         Group {
             switch family {
             case .accessoryInline:
-                Label("Rest Timer", systemImage: "figure.strengthtraining.traditional")
+                Label("RestTimer", systemImage: "figure.strengthtraining.traditional")
             default:
                 Image(systemName: "figure.strengthtraining.traditional")
                     .font(.title3.weight(.semibold))
