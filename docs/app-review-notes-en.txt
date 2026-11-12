@@ -1,0 +1,27 @@
+RestTimer 1.0 (build 1) is a watch-only app. The iOS target is Apple's standard watch-only distribution container and has no iPhone user interface. Please launch RestTimer on the physical Apple Watch.
+
+1. Physical-device demonstration
+See the attached video RestTimer-1.0-build1-physical-watch-demo.mov (45 seconds). It was captured using Apple Watch Mirroring on the paired iPhone and shows the real physical Watch, not a simulator. It begins on the Watch Home Screen, launches RestTimer, shows 2 sets with a full 30-second rest countdown, the automatic transition to the second set, completion and return to setup. The recording is in Russian; the same functions are available in English.
+
+2. Purpose and audience
+RestTimer is for individual gym users who want to time rest between strength-training sets. It tracks the current set and counts down rest on the wrist, with a warning 10 seconds before the rest ends and alerts at the end. There are 1-10 sets and initial rest settings of 30 seconds to 5 minutes. It is a standalone public utility, not a service restricted to a business, organization or employees. It provides no medical advice or diagnosis.
+
+3. Setup and review steps
+No account, login credentials, subscription, payment, sample files or server setup are required. Use an Apple Watch with watchOS 11 or later; use the latest OS for the requested recording. Allow local notifications at first launch for wrist-down alerts.
+- Launch RestTimer from the Watch Home Screen or its complication.
+- Tap the Sets dial and rotate the physical Digital Crown to select 2 sets. Tap the Rest dial and select 0:30.
+- Tap Start. The green screen shows the first set.
+- Tap the green screen to start the orange rest countdown. Wait 30 seconds: it automatically returns to the second set.
+- Tap again after the second set to see the completion screen. Tap that screen to return to setup.
+- During rest, the Crown adjusts remaining rest in 15-second increments, applied after a short pause. A tap skips rest. Long press offers early termination with confirmation. On compatible watches, system Double Tap performs the main session action.
+- The info button on setup opens the local privacy information. The watch-face complication launches the app; it is not a live rest-progress complication.
+RestTimer does not start its own workout session and can run alongside Apple's Workout app. The submitted TestFlight build has been tested on a physical Apple Watch.
+
+4. External services and platforms
+Core functionality runs entirely on the Watch using Apple system frameworks: SwiftUI, WatchKit, WidgetKit, Foundation and UserNotifications. There is no backend, external data provider, authentication provider, payment processor, AI service, advertising or analytics SDK. No network connection is required. Support and privacy pages at https://resttimer.artfaal.ru/ are static information pages, not a backend dependency.
+
+5. Regional behavior
+Features and content are the same in all supported regions. Only the language varies: Russian and English are selected by the system language. There are no regional payments or feature restrictions.
+
+6. Regulated services and third-party material
+The app does not provide medical, financial, gambling or other regulated services, and does not distribute a third-party media/content catalog or user-generated content. It does not access HealthKit or health data. It uses Apple system UI and symbols.

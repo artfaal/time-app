@@ -103,13 +103,9 @@ wrist down and alongside Apple’s Workout app, always-on, Double Tap, crown
 adjustments and complication launch. Check both languages and About and privacy.
 Include your watch model and watchOS version when reporting an issue.
 
-**Review notes (EN):** Watch-only app. No login, server or special equipment is
-required. On setup, tap a dial and use the Digital Crown to select 2 sets and
-30 seconds of rest, then tap Start. Tap the green screen to begin rest. The
-orange timer returns to the next set automatically; tap once more to finish.
-Allow local notifications for wrist-down alerts. The complication opens the
-app; it does not show live rest progress. Privacy information is available
-from the info button on setup. No HealthKit access or workout session is used.
+**Review notes (EN):** [актуальный текст для App Review](app-review-notes-en.txt).
+При подготовке следующей версии обновить номер сборки, сведения о демонстрации
+и имя прикреплённого видео. Запись должна показывать физическое устройство.
 
 ## Проверка перед App Review
 
@@ -230,17 +226,18 @@ Health & Fitness, рейтинг 4+, бесплатная цена и все 175
 В TestFlight подтверждена установка 1.0 (1) на личном аккаунте. Пользователь
 также подтвердил прежние успешные проверки Double Tap, Crown, AOD и компликации
 на реальных часах.
-Версия 1.0 (1) отклонена по 2.1 Information Needed / New App Submission.
-Apple запросила запись с физического устройства на последней ОС, начиная
-с запуска приложения и с полным типичным сценарием, а также расширенные Notes:
-назначение и аудитория, настройка и проверка функций, внешние сервисы,
-региональные различия и применимые разрешения на услуги или сторонний контент.
-Конкретный сбой в сообщении не описан. Общий блок Prevent Common Issues
-не является перечнем обнаруженных дефектов RestTimer.
+Версия 1.0 (1) повторно отправлена на App Review после запроса
+2.1 Information Needed / New App Submission. В App Review Information сохранены
+[расширенные Notes](app-review-notes-en.txt) по всем шести пунктам запроса
+и вложение `RestTimer-1.0-build1-physical-watch-demo.mov`.
+45-секундная запись с физического устройства через Apple Watch Mirroring
+показывает запуск, два подхода, полный 30-секундный отдых, автоматический
+переход к следующему подходу, завершение и возврат к настройкам.
+Сохранение полного текста Notes и видео проверено после обновления страницы.
+Повторная отправка выполнена личным администратором Max Solovyev;
+статус — «Ожидание проверки». Сборка не менялась: 1.0 (1).
 
-Расширенный черновик Notes подготовлен в
-[материалах задачи](../../_tasks/2026-11-11-resttimer-release/result/app-review-notes-expanded-draft-en.txt).
-Он не готов к отправке до добавления реального видео: запись с симулятора
-не выполняет требование Apple. Черновик и описание запроса сохранены локально;
-ответ ревьюеру и повторная отправка пока не выполнены.
-Публичный выпуск после одобрения Apple остаётся ручным и требует отдельного решения.
+При таком запросе дополни Notes и вложение App Review Information,
+затем нажми «Обновить данные для проверки» и «Повторно отправить
+на проверку приложения». Ручной выпуск сохраняется: после одобрения Apple
+публичный выпуск требует отдельного решения.
