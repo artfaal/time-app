@@ -1,3 +1,5 @@
+Update for Guideline 5.2.5: The English (U.S.) subtitle is now “Gym Rest & Set Timer”.
+
 RestTimer 1.0 (build 1) is a watch-only app. The iOS target is Apple's standard watch-only distribution container and has no iPhone user interface. Please launch RestTimer on the physical Apple Watch.
 
 1. Physical-device demonstration
