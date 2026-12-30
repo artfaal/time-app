@@ -150,7 +150,7 @@ Watch-only приложение: считает отдых между подхо
 В `PrivacyInfo.xcprivacy` описан доступ к UserDefaults для настроек приложения.
 На стартовом экране кнопка информации открывает локальный текст политики
 и адреса поддержки. Полный сайт — `https://resttimer.artfaal.ru/`;
-канон исходников и деплоя — `site/` и `deploy/`, эксплуатация — [docs/release.md](docs/release.md#сайт-на-orion).
+канон исходников и деплоя — `site/` и `deploy/`, эксплуатация — [docs/release.md](docs/release.md#сайт-на-ukko).
 
 ## Статус
 

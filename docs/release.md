@@ -176,30 +176,30 @@ xcodebuild -project RestTimer.xcodeproj -scheme RestTimerStore \
 новое watch-приложение с ID `.watchkitapp`. Настройки прежней установки
 автоматически не переносятся.
 
-## Сайт на Orion
+## Сайт на Ukko
 
 Канон файлов: `site/`, `deploy/compose.yaml`, `deploy/config/default.conf`.
 Удалённый каталог: `/var/docker/compose/resttimer/`, рядом с другими Compose.
 Существующий Caddy подключается через внешнюю сеть `caddy` и обслуживает HTTPS;
-порт nginx на хосте не публикуется. DNS домена ведёт на Orion.
+порт nginx на хосте не публикуется. DNS домена ведёт на Ukko.
 
 Первый деплой и обновление выполняются основным агентом в разрешённой задаче.
 Перед обновлением сохранить существующую версию сайта/конфига для отката;
 не заменять чужие каталоги и не выполнять общий prune.
 
 ```bash
-ssh orion.artfaal.ru 'mkdir -p /var/docker/compose/resttimer/site /var/docker/compose/resttimer/config'
-rsync -az site/ orion.artfaal.ru:/var/docker/compose/resttimer/site/
-rsync -az deploy/config/ orion.artfaal.ru:/var/docker/compose/resttimer/config/
-rsync -az deploy/compose.yaml orion.artfaal.ru:/var/docker/compose/resttimer/compose.yaml
-ssh orion.artfaal.ru 'cd /var/docker/compose/resttimer && docker compose config --quiet && docker compose up -d && docker compose exec -T web nginx -t'
+ssh ukko.artfaal.ru 'mkdir -p /var/docker/compose/resttimer/site /var/docker/compose/resttimer/config'
+rsync -az site/ ukko.artfaal.ru:/var/docker/compose/resttimer/site/
+rsync -az deploy/config/ ukko.artfaal.ru:/var/docker/compose/resttimer/config/
+rsync -az deploy/compose.yaml ukko.artfaal.ru:/var/docker/compose/resttimer/compose.yaml
+ssh ukko.artfaal.ru 'cd /var/docker/compose/resttimer && docker compose config --quiet && docker compose up -d && docker compose exec -T web nginx -t && docker compose exec -T web nginx -s reload'
 ```
 
 Проверка: HTTPS для `/`, `/en/`, `/privacy/`, `/en/privacy/`, CSS и иконки;
 неизвестный путь — 404, запись — отказ. Проверить обе локализации в браузере,
 мобильную ширину, ссылки и консоль. Контейнер не пишет в сайт, access log nginx
 отключён; error log ограничен Docker logging driver. Общая инфраструктура
-описана в [INFRA-DOCS](../../INFRA-DOCS/servers/orion.md).
+описана в [INFRA-DOCS](../../INFRA-DOCS/servers/ukko.md).
 
 Откат сайта: вернуть сохранённую версию файлов только этого проекта и
 `docker compose up -d --force-recreate`. При первой установке, когда предыдущей

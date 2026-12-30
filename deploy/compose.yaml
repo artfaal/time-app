@@ -1,6 +1,6 @@
 services:
   web:
-    image: nginx:stable-alpine
+    image: nginx:stable-alpine@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311
     container_name: resttimer-web
     restart: unless-stopped
     read_only: true
